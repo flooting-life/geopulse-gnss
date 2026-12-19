@@ -1,0 +1,75 @@
+#learn{--lh-inset:clamp(18px,2.25vw,36px);padding:28px 0 12px;line-height:1.65}
+#learn [hidden]{display:none!important}
+#learn .lh-head,#learn .lh-pair,#learn .lh-check,#learn .lh-key,#learn .lh-key span,#learn .lh-tag{display:flex;align-items:center;gap:10px}
+#learn .lh-head{align-items:baseline;flex-wrap:wrap;column-gap:17px;row-gap:2px;margin-bottom:19px;color:var(--muted)}
+#learn h1{font-size:26px;color:var(--fg)}
+#learn h2{font-size:21px}
+#learn h3{font-size:18px}
+#learn .lh-pair{justify-content:space-between}
+#learn .lh-panel,#learn .lh-links a{background:white;border:1px solid #dfe7f2;box-shadow:0 4px 14px #16355b04;border-radius:16px}
+#learn .lh-demo,#learn #lh-lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(308px,31%)}
+#learn .lh-chart,#learn .lh-control,#learn .lh-reading,#learn .lh-exercise{padding:var(--lh-inset);min-width:0}
+#learn .lh-tag{gap:6px;font-size:13px;font-weight:600;color:#225ccd;margin-bottom:6px}
+#learn .lh-chart h2{font-size:clamp(21px,2.1vw,30px);line-height:1.45}
+#learn .lh-key{margin:17px 0 3px;color:#536785;flex-wrap:wrap;font-size:13px;column-gap:16px;row-gap:3px}
+#learn .lh-key span{gap:6px}
+#learn .lh-key span:first-child{margin-right:auto}
+#learn .lh-key span+span::before{content:"";width:20px;border-top:3px solid var(--blue)}
+#learn .lh-key span:last-child::before{border-top:2px dashed #ce7624}
+#learn #lh-figure{width:100%;height:clamp(234px,19vw,295px);display:block}
+#learn #lh-caption{margin-top:12px;color:#345179;font-size:16px}
+#learn .lh-control{background:linear-gradient(150deg,#f6faff,#ecf3ff);border-radius:0 16px 16px 0;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+#learn .lh-control button,#learn .lh-reading a,#learn #lh-next{font-weight:600;color:#1b57d1;padding:5px 0}
+#learn .lh-control button:hover,#learn .lh-reading a:hover,#learn #lh-next:hover{text-decoration:underline}
+#learn .lh-control label{font-size:15px;font-weight:500;margin-top:18px}
+#learn output{font-weight:650;color:#1750bb}
+#learn input{cursor:pointer;accent-color:var(--blue);margin:0;padding:0;border:0;background:transparent}
+#learn input[type=range]{width:100%;height:28px;margin-top:4px}
+#learn .lh-check{border-top:1px solid #d7e2f3;padding-top:16px;cursor:pointer}
+#learn input[type=checkbox]{width:18px;height:18px}
+#learn .lh-control p{margin-top:9px;color:#556983;font-size:14px}
+#learn .lh-section{margin:27px 0 13px}
+#learn .lh-section span{color:var(--muted)}
+#learn .lh-section b{color:var(--blue);margin-left:6px}
+#learn #lh-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);padding:8px 8px 0}
+#learn #lh-tabs button{min-height:54px;font-size:16px;color:#526583;border-bottom:3px solid transparent}
+#learn #lh-tabs span,#learn .lh-exercise button span{font-size:13px;font-weight:650;display:inline-grid;place-items:center;min-width:25px;height:25px;background:#edf3fb;color:#526583;border-radius:7px}
+#learn #lh-tabs [aria-pressed=true],#learn #lh-tabs button:hover{color:#1f5bd6;background:#f1f6ff;border-radius:10px 10px 0 0}
+#learn #lh-tabs [aria-pressed=true]{border-color:var(--blue);font-weight:650}
+#learn #lh-tabs [aria-pressed=true] span{background:var(--blue);color:white}
+#learn #lh-lesson{grid-template-columns:minmax(0,1fr) minmax(320px,42%);font-size:16px;line-height:1.85}
+#learn .lh-reading h3{font-size:21px}
+#learn .lh-reading p{margin:13px 0;color:#344c6c;max-width:40em}
+#learn .lh-reading a{margin-top:6px;font-size:15px}
+#learn .lh-exercise{border-left:1px solid var(--line);background:#f9fbfe;border-bottom-right-radius:16px}
+#learn .lh-exercise b{color:#1f5bd6;font-size:14px}
+#learn .lh-exercise p{margin:4px 0 13px}
+#learn .lh-exercise button[data-answer]{display:flex;justify-content:start;text-align:left;width:100%;background:white;border:1px solid #dbe5f1;border-radius:9px;padding:8px 11px;margin-top:8px;gap:12px;font-size:15px}
+#learn .lh-exercise button[data-answer]:hover{border-color:#528cf5}
+#learn .lh-exercise button.lh-yes{background:#ebfaf6;color:#096f57;border-color:#65c5af}
+#learn .lh-exercise button.lh-no{background:#fff5e9;color:#90490e;border-color:#edb16b}
+#learn #lh-result:not(:empty){color:#435d7b;margin-top:14px}
+#learn #lh-next{margin-top:8px}
+#learn .lh-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+#learn .lh-links a{display:block;padding:19px 37px 19px 20px;position:relative;overflow-wrap:anywhere;line-height:1.45}
+#learn .lh-links a:hover{border-color:#a9c3f1;box-shadow:0 6px 16px #16355b0d}
+#learn .lh-links strong{font-size:16px}
+#learn .lh-links span{display:block;color:#586c88;margin-top:7px}
+#learn .lh-links i{font-style:normal;position:absolute;right:16px;top:15px;font-size:21px;color:#2864ce}
+@media(max-width:1050px){
+  #learn .lh-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  #learn .lh-demo,#learn #lh-lesson{grid-template-columns:100%}
+  #learn .lh-control,#learn .lh-exercise{border-left:none;border-top:1px solid var(--line);border-radius:0 0 16px 16px}
+  #learn .lh-control label{margin-top:12px}
+}
+@media(max-width:630px){
+  #learn{padding-top:16px;--lh-inset:16px}
+  #learn h1{font-size:23px}
+  #learn .lh-head{margin-bottom:12px}
+  #learn #lh-tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px}
+  #learn #lh-tabs button{font-size:14px;min-height:48px;gap:5px}
+  #learn .lh-key span:first-child{width:100%}
+  #learn .lh-links{grid-template-columns:100%;gap:9px}
+}

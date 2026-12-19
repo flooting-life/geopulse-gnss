@@ -1,0 +1,22 @@
+.ic-paired{border:1px solid #f1dac3;border-radius:12px;padding:18px;margin:20px 0;background:#fffbf6}
+.ic-paired h2{color:#93450a;font-size:19px}
+.ic-paired p{font-size:14px}
+.ic-paired button{color:#984709;font-size:14px;padding:12px 0 0}
+.ic-paired .rx-scroll{border-radius:8px;background:#fff}
+@media(max-width:600px){.ic-paired{padding:12px}}
+.sw-labLink{display:flex;margin-top:16px;font-size:14px}
+.sw-bar{justify-content:space-between;margin-bottom:14px}
+#swStop{color:#b53722}
+#swOut .rx-notes{margin:10px 0 20px}
+#swOut .rx-foot{margin-top:16px}
+#swOut .rx-plot{max-width:1050px}
+.sw-archive{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;color:#225ac3;margin:18px 0 0;font-size:15px}
+.sw-archive .sw-field{background:#deefe9;color:#086958;padding:8px 14px;border-radius:9px}
+#learn .lh-projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+#learn .lh-projects article{display:flex;flex-direction:column;padding:22px;gap:12px;font-size:16px}
+#learn .lh-projects p{color:#49627f}
+#learn .lh-projects span{color:#17695f;font-size:14px;font-weight:600}
+#learn .lh-projects article:nth-child(2) span{color:#7544be}
+#learn .lh-projects article:last-child span{color:#9e5816}
+#learn .lh-projects a{align-self:start;color:#175ac7;font-weight:600;margin-top:auto}
+#swOut .seg button{font-size:14px}

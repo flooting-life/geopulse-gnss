@@ -1,0 +1,61 @@
+/* Shared workbench typography, controls, charts and exports. */
+#benchNav{width:min(100%,820px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:54px}
+#benchNav a{min-width:0}
+.rx-card{padding:clamp(16px,2.2vw,34px);font-size:16px;line-height:1.7;overflow:hidden}
+.rx-title,.rx-controls,.rx-actions,.rx-keys,.rx-keys span,.sw-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.rx-title h1{font-size:24px;color:#132f56}
+.rx-card p{color:#526884;margin:4px 0 14px}
+.rx-controls{align-items:flex-end;background:#f4f8ff;border-radius:12px;padding:16px;margin:18px 0 22px;gap:12px 18px}
+.rx-controls label{display:grid;gap:6px;font-size:14px;color:#3b5578}
+.rx-controls input,.rx-controls select{display:block;min-width:0;height:40px;font-size:15px;color:#122e53;background:white;padding:6px 11px;border:1px solid #d4e0f1;border-radius:7px}
+.rx-controls select{appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23364b69' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;padding-right:30px}
+.rx-controls button,.rx-controls a,.rx-check{min-height:40px;font-size:15px}
+.rx-controls label.rx-check{display:flex;align-items:center}
+.rx-check input{height:17px;width:17px;accent-color:var(--blue)}
+.rx-controls button:not(.primary),.rx-card a,.sw-labLink{color:#195bc6}
+.rx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:20px 0 24px}
+.rx-stats>div{padding:0 18px;font-size:14px;color:#586f8b;border-left:1px solid #dce7f4}
+.rx-stats>div:first-child{padding-left:0;border:0}
+.rx-stats span{display:block}
+.rx-stats strong{font-size:clamp(20px,1.7vw,26px);color:#123564}
+.rx-plot{width:100%;display:block;max-width:1180px;margin:0 auto}
+.rx-keys{font-size:14px;gap:16px;color:#405977}
+.rx-keys span{gap:6px}
+.rx-keys span:before{content:'';width:16px;height:5px;background:var(--key);border-radius:4px}
+.rx-card .rx-tip{padding:10px 15px;background:#eef6ff;color:#345779;border-radius:8px;margin-top:14px}
+.rx-card .rx-tip,.rx-foot,.rx-notes{font-size:14px}
+.rx-scroll{overflow:auto;max-width:100%}
+.rx-card th,.rx-card td{font-size:14px;padding:12px 14px;border-bottom:1px solid #e6edf6;position:static}
+.rx-card th{font-weight:600;color:#3d5675;background:#f6f9fd}
+.rx-card .active th,.rx-card .active td{color:#1459bf;background:#e7f1ff}
+.rx-actions{margin:22px 0 6px}
+.rx-actions button{color:#1d5bcc;border:1px solid #c9dcfc;padding:9px 14px;border-radius:8px;font-size:15px;font-weight:550}
+.rx-actions button:hover{background:#eff5ff}
+.rx-notes{border-top:1px solid #e1eaf5;padding-top:15px;margin-top:20px}
+.rx-notes summary{cursor:pointer;color:#234e89;font-size:16px}
+.rx-notes p{margin-top:10px}
+@media(max-width:750px){
+ #benchNav a{flex-direction:column;gap:3px;font-size:14px}
+ #benchNav{height:67px}
+ .rx-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}
+ .rx-controls select,.rx-controls input[type=date]{width:100%;padding-left:6px;font-size:14px}
+ .rx-stats{grid-template-columns:1fr 1fr;gap:11px}
+ .rx-stats>div{padding:0 0 0 9px;font-size:13px}
+ .rx-stats>div:nth-child(odd){padding-left:0;border:0}
+ .rx-title h1{font-size:21px}
+ .rx-actions{gap:6px}
+ .rx-actions button{font-size:14px;padding:8px}
+ .rx-card .rx-plot{width:calc(100% + 20px);margin:0 -10px}
+}
+@media(max-width:475px){
+ #benchNav a{font-size:12px;white-space:nowrap}
+ .rx-card{padding:13px}
+ .rx-controls label{font-size:13px}
+ #snHarm{padding-right:20px;font-size:12px}
+ .rx-controls button.primary{padding:0 8px}
+}
+@media(max-width:375px){
+ #benchNav{padding:3px;gap:0}#benchNav a{font-size:11px}
+ .rx-controls{grid-template-columns:100%}
+ .rx-stats strong{font-size:17px}
+}

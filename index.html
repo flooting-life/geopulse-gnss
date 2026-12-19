@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GeoPulse | GNSS 坐标时间序列分析与 PCA、WPCA、ICA 滤波实验</title>
+  <meta name="description" content="在 16 个模拟 GNSS 测站上分析坐标时间序列，导入单站日坐标，估计噪声模型和速度不确定度，运行 Haar 小波去噪，批量检验邻站叠加、PCA、WPCA 和 ICA 对局部及区域位移的保留率。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://flooting-life.github.io/geopulse-gnss/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="GeoPulse">
+  <meta property="og:title" content="GeoPulse | GNSS 坐标时间序列分析与 PCA、WPCA、ICA 滤波实验">
+  <meta property="og:description" content="在 16 个模拟 GNSS 测站上分析坐标时间序列，导入单站日坐标，估计噪声模型和速度不确定度，运行 Haar 小波去噪，批量检验邻站叠加、PCA、WPCA 和 ICA 对局部及区域位移的保留率。">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "GeoPulse", "description": "在 16 个模拟 GNSS 测站上分析坐标时间序列，导入单站日坐标，估计噪声模型和速度不确定度，运行 Haar 小波去噪，批量检验邻站叠加、PCA、WPCA 和 ICA 对局部及区域位移的保留率。", "inLanguage": "zh-CN"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "GeoPulse | GNSS 坐标时间序列分析与 PCA、WPCA、ICA 滤波实验", "description": "在 16 个模拟 GNSS 测站上分析坐标时间序列，导入单站日坐标，估计噪声模型和速度不确定度，运行 Haar 小波去噪，批量检验邻站叠加、PCA、WPCA 和 ICA 对局部及区域位移的保留率。", "inLanguage": "zh-CN"}</script>
+  <link rel="icon" href="web/mark.svg">
+  <link rel="stylesheet" href="web/site.css">
+  <link rel="stylesheet" href="web/lab.css">
+  <link rel="stylesheet" href="web/atlas.css">
+  <link rel="stylesheet" href="web/portal.css">
+  <link rel="stylesheet" href="web/database.css">
+  <link rel="stylesheet" href="web/learn.css">
+  <link rel="stylesheet" href="web/season.css">
+  <link rel="stylesheet" href="web/spectrum.css">
+  <link rel="stylesheet" href="web/sweep.css">
+  <link rel="stylesheet" href="web/inference.css">
+  <script src="web/demo-data.js" defer></script>
+  <script src="web/plot.js" defer></script>
+  <script src="web/app.js" defer></script>
+  <script src="web/globe.js" defer></script>
+  <script src="web/atlas.js" defer></script>
+  <script src="web/database.js" defer></script>
+  <script src="web/results.js" defer></script>
+  <script src="web/learn.js" defer></script>
+  <script src="web/season.js" defer></script>
+  <script src="web/sources.js" defer></script>
+  <script src="web/noise.js" defer></script>
+  <script src="web/wavelet.js" defer></script>
+  <script src="web/spectrum.js" defer></script>
+  <script src="web/ica.js" defer></script>
+  <script src="web/sweep.js" defer></script>
+  <script src="web/lab.js" defer></script>
+  <script src="web/export.js" defer></script>
+  <meta property="og:url" content="https://flooting-life.github.io/geopulse-gnss/">
+  <meta property="og:image" content="https://flooting-life.github.io/geopulse-gnss/web/range.webp">
+</head>
+<body>
+<header><div class="wrap top">
+  <a href="#network" class="brand"><img src="web/mark.svg" alt="">GeoPulse</a>
+  <nav aria-label="工作区">
+    <a href="#network" data-page="network" aria-label="地球探索"><i data-icon="globe"></i><span>地球探索</span><small>地球</small></a>
+    <a href="#database" data-page="database" aria-label="测站数据库"><i data-icon="db"></i><span>测站数据库</span><small>测站库</small></a>
+    <a href="#analysis" data-page="analysis" aria-label="算法实验室"><i data-icon="flask"></i><span>算法实验室</span><small>实验室</small></a>
+    <a href="#results" data-page="results" aria-label="科研成果库"><i data-icon="shelf"></i><span>科研成果库</span><small>成果库</small></a>
+    <a href="#learn" data-page="learn" aria-label="GNSS 知识中心"><i data-icon="book"></i><span>知识中心</span><small>知识</small></a>
+  </nav>
+  <div class="util"><span><b></b>浏览器计算</span><button id="help"><i data-icon="info"></i>使用指南</button></div>
+</div></header>
+<section class="banner">
+  <div class="sky"></div>
+  <div class="wrap">
+    <div class="title"><button id="pick" aria-label="切换测站" title="切换测站"><strong id="code">S001</strong><i data-icon="down"></i></button><span id="badge">模拟数据</span></div>
+    <div id="geo"></div>
+  </div>
+</section>
+<div id="fileTitle" class="wrap"></div>
+<main class="wrap">
+  <nav id="benchNav" aria-label="算法实验室" hidden>
+    <a href="#analysis" data-page="analysis"><i data-icon="wave"></i>时序分析</a>
+    <a href="#season" data-page="season"><i data-icon="periodic"></i>趋势与周期</a>
+    <a href="#spectrum" data-page="spectrum"><i data-icon="power"></i>频谱诊断</a>
+    <a href="#noise" data-page="noise"><i data-icon="uncert"></i>噪声与速度</a>
+    <a href="#wavelet" data-page="wavelet"><i data-icon="wavelet"></i>小波去噪</a>
+    <a href="#lab" data-page="lab"><i data-icon="flask"></i>滤波实验</a>
+    <a href="#sweep" data-page="sweep"><i data-icon="layers"></i>批量实验</a>
+    <a href="#sources" data-page="sources"><i data-icon="db"></i>数据接入</a>
+  </nav>
+  <section id="sources" hidden></section>
+  <section id="noise" hidden></section>
+  <section id="wavelet" hidden></section>
+  <section id="season" hidden></section>
+  <section id="spectrum" hidden></section>
+  <section id="sweep" hidden></section>
+  <section id="analysis" class="layout" hidden>
+    <article class="panel plotPanel" id="chartPanel">
+      <div class="panelBar">
+        <h1>坐标时间序列</h1>
+        <div id="modes" class="seg">
+          <button value="raw" aria-pressed="true">原始序列</button><button value="ref" aria-pressed="false">去趋势序列</button>
+        </div>
+        <button id="expand" class="iconBtn" title="放大图表" aria-label="放大图表"><i data-icon="expand"></i></button>
+      </div>
+      <div id="charts"></div>
+      <div class="chartFoot"><span><i data-icon="mouse"></i><span>拖动框选时间段，双击还原</span></span><button id="savePlot"><i data-icon="image"></i>保存图片</button><button id="dataView"><i data-icon="table"></i>查看数据</button></div>
+    </article>
+    <aside>
+      <section class="panel info">
+        <div class="row"><h2>观测概况</h2><button id="about" title="指标说明" aria-label="指标说明"><i data-icon="info"></i></button></div>
+        <div id="overview"></div>
+      </section>
+      <section class="panel options">
+        <div class="row"><h2>图表设置</h2><button id="reset"><i data-icon="reset"></i>重置</button></div>
+        <div class="field">时间范围</div>
+        <div id="ranges"><button value="0">全部</button><button value="5">近5年</button><button value="3">近3年</button><button value="1">近1年</button></div>
+        <div class="dates"><input type="date" id="from" aria-label="起始日期"><span>至</span><input type="date" id="to" aria-label="结束日期"></div>
+        <div class="row choice">图表类型<div id="types" class="seg"><button value="dots" aria-pressed="true"><i data-icon="dots"></i>散点</button><button value="line" aria-pressed="false"><i data-icon="line"></i>折线</button></div></div>
+        <div class="row choice">显示线性趋势<button id="trend" role="switch" aria-label="显示线性趋势" aria-checked="true"></button></div>
+        <button class="primary" id="download"><i data-icon="download"></i>导出数据</button>
+      </section>
+    </aside>
+  </section>
+  <section id="network" hidden>
+    <div class="scene">
+      <div class="explore">
+        <div class="dataset"><i data-icon="antenna"></i><span id="origin">模拟数据</span><span id="siteTotal"></span></div>
+        <h1>GNSS 测站探索</h1>
+        <div id="quick">
+          <i data-icon="search"></i>
+          <input id="lookup" autocomplete="off" placeholder="输入测站编号" aria-label="搜索测站" type="search" aria-controls="suggestions" aria-expanded="false">
+          <kbd>/</kbd><div id="suggestions" hidden></div>
+        </div>
+        <section class="focusCard">
+          <div class="row"><div class="pinName"><i data-icon="pin"></i><strong id="focusId"></strong><button id="favorite" aria-label="收藏本站"><i data-icon="star"></i></button><button id="copySite" title="复制测站链接" aria-label="复制测站链接"><i data-icon="link"></i></button></div>
+          <span class="place" id="latlon"></span></div>
+          <div class="traceHead"><span>垂向位移 <small>U / mm</small></span><span id="years"></span></div>
+          <canvas id="trace" aria-label="本站垂向位移缩略图"></canvas>
+          <div class="openTools"><a href="#analysis"><i data-icon="wave"></i>查看时序</a><a href="#lab"><i data-icon="flask"></i>滤波实验</a></div>
+        </section>
+      </div>
+      <div id="space">
+        <canvas id="globe" tabindex="0" aria-label="交互地球。拖动旋转，方向键移动，加减号缩放，Home 复位。也可从下方目录选择测站。"></canvas>
+        <div id="projection"><button id="roundMap" aria-pressed="true">地球</button><button id="flatMap" aria-pressed="false">区域</button></div>
+        <div class="zoomers">
+          <button id="centerEarth" title="定位本站" aria-label="定位本站"><i data-icon="center"></i></button>
+          <button id="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button>
+          <button id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+          <button id="homeEarth" title="重置视角" aria-label="重置视角"><i data-icon="reset"></i></button>
+        </div>
+        <div id="spaceLegend"><span>测站</span><span>已选</span><button id="baseInfo" aria-label="地球底图与轨道说明" title="地球底图与轨道说明"><i data-icon="info"></i></button></div>
+      </div>
+    </div>
+    <div class="paths" role="group" aria-label="探索更多功能">
+      <a href="#database">
+        <svg viewBox="0 0 60 44" aria-hidden="true"><path d="M4 9h23m6 0h19M9 21h10m6 0h27M4 33h29m6 0h7"/><path d="M10 4v34M46 4v34" stroke-dasharray="2 5" opacity=".5"/></svg>
+        <span><b>多站对比</b>找出共同观测日</span>
+      </a>
+      <a href="#lab" id="openPulse">
+        <svg viewBox="0 0 60 44" aria-hidden="true"><path d="M3 34h9L30 6l18 28h9" stroke-dasharray="3 5" opacity=".7"/><path d="M3 37l11-2 4-5 5-1 7-14 4 9 6 2 7 10 10-2"/></svg>
+        <span><b>信号检验</b>测试位移保留率</span>
+      </a>
+      <a href="#sweep">
+        <svg viewBox="0 0 60 44" aria-hidden="true"><path d="m5 22 23 11 25-11M5 29l23 11 25-11M5 15 28 4l25 11-25 11Z"/><path d="m5 15 23 11 25-11L28 4Z" fill="currentColor" opacity=".24"/></svg>
+        <span><b>批量实验</b>比较区域信号保真度</span>
+      </a>
+      <a href="#learn">
+        <svg viewBox="0 0 60 44" aria-hidden="true"><path d="M3 37 57 8" stroke-dasharray="3 5" opacity=".75"/><path d="M3 37Q9 19 16 30T30 22T43 15T57 8"/></svg>
+        <span><b>图解去趋势</b>动手拆解一条曲线</span>
+      </a>
+    </div>
+    <div class="nf-ribbon"><span>单站分析</span><a href="#noise">噪声与速度不确定度</a><a href="#wavelet">小波去噪</a><a href="#sources">导入日坐标</a></div>
+    <section class="directory">
+      <div class="row"><h2>测站目录 <span id="matching"></span></h2>
+        <div class="sorters">
+          <button id="savedOnly" aria-pressed="false"><i data-icon="star"></i>收藏</button>
+          <select id="filter" aria-label="按完整率筛选"><option value="0">全部完整率</option><option value="98">完整率 ≥ 98%</option><option value="95">完整率 ≥ 95%</option><option value="-95">完整率 &lt; 95%</option></select>
+          <select id="sort" aria-label="排序方式"><option value="id">站号排序</option><option value="count">观测天数优先</option><option value="cover">完整率优先</option><option value="height">高程优先</option></select>
+        </div>
+      </div>
+      <div id="stationList"></div>
+      <div class="pages"><button id="backPage">上一页</button><span id="pageInfo"></span><button id="morePage">下一页</button></div>
+    </section>
+  </section>
+  <section id="lab" class="layout" hidden>
+    <article class="panel">
+      <div class="panelBar">
+        <h1>区域滤波实验</h1>
+        <div class="seg" id="labTabs"><button value="data" aria-pressed="true">序列对比</button><button value="test" aria-pressed="false">信号检验</button></div>
+        <button id="labHelp" class="iconBtn" title="算法说明" aria-label="算法说明"><i data-icon="info"></i></button>
+      </div>
+      <div id="report" aria-live="polite"></div>
+    </article>
+    <aside>
+      <section class="panel labSettings">
+        <div class="row"><h2>实验设置</h2><button id="labReset"><i data-icon="reset"></i>重置</button></div>
+        <label>坐标分量</label>
+        <div class="seg" id="comp"><button value="0" aria-pressed="true">北向 N</button><button value="1" aria-pressed="false">东向 E</button><button value="2" aria-pressed="false">垂向 U</button></div>
+        <label>测站数（含本站）</label>
+        <div class="seg" id="size"><button value="4" aria-pressed="false">4 站</button><button value="6" aria-pressed="true">6 站</button><button value="8" aria-pressed="false">8 站</button></div>
+        <div id="simControl" hidden>
+          <label>注入峰值</label><div class="seg" id="amp"><button value="2" aria-pressed="false">2 mm</button><button value="5" aria-pressed="true">5 mm</button><button value="10" aria-pressed="false">10 mm</button></div>
+          <label for="epoch">峰值日期 · 最高覆盖窗口</label>
+          <select id="epoch" style="width:100%"></select>
+        </div>
+        <button class="primary" id="saveLab" disabled><i data-icon="download"></i>导出对比 CSV</button>
+        <button id="saveFigure"><i data-icon="image"></i>保存图片</button>
+        <button id="saveRecord" disabled><i data-icon="shelf"></i>存入科研成果库</button>
+        <a href="#sweep" class="sw-labLink"><i data-icon="layers"></i>批量比较不同影响范围</a>
+      </section>
+      <section class="panel" id="group"></section>
+    </aside>
+  </section>
+  <section id="database" hidden></section>
+  <section id="results" hidden></section>
+  <section id="learn" hidden></section>
+  <section class="reading panel">
+    <h2>用 GeoPulse 学习 GNSS 坐标时间序列分析</h2>
+    <p>固定测站每天记录的位置会有波动。想知道长期趋势和短期波动有什么区别，可以从 S001 站的东向位移开始。切换到去趋势序列，观察扣除已知线性运动后留下了哪些起伏。这里的 16 个测站、坐标和观测值均由程序模拟，无法用于判断真实地壳运动。</p>
+    <h3>怎样比较 PCA、WPCA 和 ICA 滤波？</h3>
+    <p>在<a href="#lab">滤波实验</a>中选择六个站，观察同一天在多个站出现的共同变化。主成分分析（PCA）提取变化最强的组合，加权主成分分析（WPCA）还利用模拟的逐日精度调整各观测的影响。独立成分分析（ICA）利用统计独立性分离候选分量。这些方法都可能移除有意义的位移。</p>
+    <h3>怎样估计站速度的不确定度？</h3>
+    <p>从<a href="#sources">数据接入</a>导入单站日坐标，或使用模拟站。在<a href="#noise">噪声与速度</a>查看同一时段的速度区间，再到<a href="#wavelet">小波去噪</a>比较不同阈值下的位移保留率。导入内容仅在浏览器内存中处理。</p>
+    <h3>曲线变平意味着什么？</h3>
+    <p>在「信号检验」中加入一个峰值为 5 毫米的位移，再比较不同算法恢复的幅度。均方根 RMS 变小只说明剩余振幅降低。结合信号保留率，才能看出滤波对这段模拟位移的影响。</p>
+  </section>
+  <footer><span>GeoPulse <em>/</em> GNSS 时序分析平台</span><span id="sourceFooter" data-network="GeoPulse · 16 个模拟测站 · 仅供教学">数据来源　GeoPulse · 16 个模拟测站 · 仅供教学</span><a class="gp-credit" href="#sources">数据来源与引用</a><a class="gp-credit" href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/" target="_blank" rel="noopener">夜光底图 · NASA Earth Observatory / Black Marble 2016 ↗</a></footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle"></h2><button id="close" class="iconBtn" aria-label="关闭"><i data-icon="x"></i></button></div><div id="modalBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请使用支持 JavaScript 的浏览器。</noscript>
+</body></html>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 210" fill="none">
+ <defs>
+  <linearGradient id="w"><stop stop-color="#6b92ce"/><stop offset=".42" stop-color="#365cb2"/><stop offset="1" stop-color="#163875"/></linearGradient>
+  <linearGradient id="g" x2=".2" y2="1"><stop stop-color="#fff2d0"/><stop offset=".5" stop-color="#efb568"/><stop offset="1" stop-color="#bb7b40"/></linearGradient>
+  <linearGradient id="s" x2=".9" y2=".35"><stop stop-color="#c0d5ea"/><stop offset=".3" stop-color="white"/><stop offset=".85" stop-color="#94afd1"/><stop offset="1" stop-color="#617fa8"/></linearGradient>
+  <linearGradient id="ray" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#d5ffff" stop-opacity=".12"/></linearGradient>
+  <pattern id="cells" width="7" height="6" patternUnits="userSpaceOnUse"><path d="M0 6V0H7" stroke="#cedefc" stroke-width=".65"/></pattern>
+  <g id="panel">
+   <path d="M8 2H35" stroke="#476097" stroke-width="4"/><path d="M14 1H34" stroke="white" stroke-width="1.6"/>
+   <g transform="translate(25 -16) skewX(12)">
+    <rect width="65" height="32" y="1" fill="#294579" stroke="#6c7e9f"/>
+    <rect width="65" height="31" fill="url(#w)" stroke="white" stroke-width="1"/>
+    <rect width="65" height="31" fill="url(#cells)"/>
+    <path d="M21 0v31M42 0v31" stroke="#d5e7ff" stroke-width="1.3"/>
+   </g>
+  </g>
+  <g id="plus" stroke="#fff" stroke-width="1.2"><path d="M-4 0h8M0 -4v8"/></g>
+ </defs>
+ <g stroke="white">
+  <path d="M26 170Q404 -46 737 80" opacity=".8" stroke-dasharray="5,5"/>
+  <path d="M101 216Q286 -22 626 -13" opacity=".87" stroke-width="1.2"/>
+  <path d="M282 -17Q541 13 667 194" opacity=".65" stroke-dasharray="4,6"/>
+  <circle cx="248" cy="66" r="3" fill="white"/>
+  <circle cx="540" cy="9" r="2" fill="white"/><circle cx="573" cy="103" r="3" fill="white"/>
+ </g>
+ <use href="#plus" x="164" y="88"/><use href="#plus" x="648" y="36"/><use href="#plus" x="458" y="117"/>
+ <path d="M375 67 333 162 361 162Z" fill="url(#ray)" opacity=".9"/>
+ <path d="m373 70-26 92" stroke="white" stroke-width="1.5" stroke-dasharray="3 3"/>
+ <g transform="translate(347 162)">
+  <ellipse rx="31" ry="9" stroke="#fff"/><ellipse rx="18" ry="5" fill="#fff" fill-opacity=".48" stroke="#fff"/>
+  <circle r="5" fill="#2763ff" stroke="white" stroke-width="2"/>
+ </g>
+ <g transform="translate(379 54) rotate(18)">
+  <use href="#panel"/><use href="#panel" transform="scale(-1,1)"/>
+  <path d="M-12 -14L-9 -28M13 -12L13 -30" stroke="#344f80" stroke-width="1.5"/>
+  <path d="M-16 -18L-8 -24H16L21 -19V12L13 19H-16Z" fill="#fff" stroke="#859ac1"/>
+  <path d="M13 -17L21 -19V12L13 19" fill="#596f95"/>
+  <rect x="-16" y="-17" width="29" height="36" fill="url(#s)"/>
+  <path d="M-16 -16H13V-1H-16Z" fill="url(#g)" stroke="#fff3ce"/><path d="M-9 -16V-1M5 -16V-1" stroke="#be7e38"/>
+  <path d="M-16 1H13V5H-16Z" fill="#344770"/>
+  <circle cx="0" cy="11" r="6" fill="#516d9b" stroke="white" stroke-width="2"/>
+  <ellipse cy="-23" rx="11" ry="3.5" fill="#c6d9eb" stroke="white"/>
+  <path d="M-9 18H10V25H-9Z" fill="url(#g)"/>
+  <path d="M-18 28Q0 14 18 28V31Q0 40 -18 31Z" fill="url(#s)" stroke="#f4ffff"/>
+  <ellipse cy="30" rx="17.5" ry="4" fill="#8fa9c9" stroke="#405884" stroke-width=".6"/>
+  <path d="M0 31v9" stroke="white" stroke-width="2"/>
+ </g>
+</svg>
